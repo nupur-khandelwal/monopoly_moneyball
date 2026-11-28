@@ -95,57 +95,36 @@ scenarios = [
     (100000, 32, 12)
 ]
 
-for budget, max_houses, max_hotels in scenarios:
 
-    dp = optimize_portfolio(
-        grouped,
-        budget,
-        max_houses,
-        max_hotels
-    )
+from validation import analyze_convergence
 
-    best_key = max(dp, key=lambda key: dp[key]["rent"])
-    best_state = dp[best_key]
+from validation import run_independent_simulations
 
-    cost, houses_used, hotels_used = best_key
+independent_df = run_independent_simulations()
 
-    print(f"\nBudget: ${budget}")
-    print(f"House limit: {max_houses}")
-    print(f"Hotel limit: {max_hotels}")
+from validation import calculate_confidence_intervals
 
-    print(f"Investment: ${cost}")
-    print(f"Expected rent: ${best_state['rent']:.4f}")
-    print(f"Houses used: {houses_used}")
-    print(f"Hotels used: {hotels_used}")
+confidence_df = calculate_confidence_intervals(independent_df)
 
-    for strategy in best_state["portfolio"]:
-        print(strategy)
-        portfolio = best_state["portfolio"]
+from validation import analyze_strategy_stability
+from validation import summarize_strategy_stability
 
-        # Verify resource constraints
-        assert cost <= budget
-        assert houses_used <= max_houses
-        assert hotels_used <= max_hotels
+stability_df = analyze_strategy_stability(independent_df)
 
-        # Verify portfolio totals
-        assert sum(s["cost"] for s in portfolio) == cost
+summary_df = summarize_strategy_stability(stability_df)
 
-        assert sum(
-            s["houses_required"] for s in portfolio
-        ) == houses_used
+assert len(stability_df) == 240
+assert len(summary_df) == 8
 
-        assert sum(
-            s["hotels_required"] for s in portfolio
-        ) == hotels_used
+assert summary_df["First Place Finishes"].sum() == 30
+assert abs(summary_df["Win Percentage"].sum() - 100) < 1e-9
 
-        # Verify unique color groups
-        groups = [s["color_group"] for s in portfolio]
-        assert len(groups) == len(set(groups))
+assert (
+    stability_df.groupby("Color Group").size() == 30
+).all()
 
-        # Verify expected rent
-        assert abs(
-            sum(s["rent"] for s in portfolio)
-            - best_state["rent"]
-        ) < 1e-9
+print(summary_df.round(4).to_string(index=False))
 
-print(f"\nAll {len(scenarios) * 8} checks passed!")
+summary_df.to_csv("strategy_stability.csv", index=False)
+
+print("\nAll strategy stability checks passed!")

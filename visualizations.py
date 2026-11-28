@@ -45,3 +45,27 @@ def plot_property_efficiency(df):
     plt.gca().invert_yaxis()
     plt.tight_layout()
     plt.show()
+
+
+def plot_convergence(convergence_df):
+    plt.figure(figsize=(12, 6))
+
+    spaces = convergence_df["Space"].unique()
+    for space in spaces:
+        space_df = convergence_df[convergence_df["Space"] == space]
+
+        plt.plot(
+            space_df["Sample Size"],
+            space_df["Landing Probability"] * 100,
+            marker="o",
+            label=space
+        )
+    plt.xscale("log")
+    plt.xlabel("Simulation Turns")
+    plt.ylabel("Landing Probability (%)")
+    plt.title("Convergence of Monopoly Landing Probabilities")
+    plt.legend()
+    plt.grid()
+    plt.tight_layout()
+    plt.savefig("convergence_analysis.png", dpi=300)
+    plt.show()
