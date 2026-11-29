@@ -10,6 +10,7 @@ from property_data import properties
 from analysis import (generate_all_strategies, analyze_properties,
                       compare_development_levels, calculate_marginal_efficiency)
 from optimization import prepare_strategies, optimize_portfolio
+from game_advisor import identify_monopolies, optimize_development
 from validation import (analyze_convergence, run_independent_simulations,
                         calculate_confidence_intervals, analyze_strategy_stability,
                         summarize_strategy_stability)
@@ -77,6 +78,10 @@ def solve(grouped, budget, houses, hotels):
     key = max(dp, key=lambda k: (dp[k]['rent'], -k[0]))
     return key, dp[key]
 
+@st.cache_data(max_entries=16)
+def solve_advisor(owned, current, counts, cash, reserve, bank_h, bank_t, mortgaged):
+    return optimize_development(owned, current, counts, cash, reserve, bank_h, bank_t, mortgaged)
+
 @st.cache_data
 def validation_data():
     convergence = analyze_convergence([100,1000,10000,100000,1000000])
@@ -125,7 +130,6 @@ board['Label'] = board['Board Index'].astype(str)+' · '+board['Space']
 
 st.markdown("""
 <div class="mm-hero">
-<div class="mm-kicker">MONTE CARLO / INVESTMENT LAB</div>
 <div class="mm-title">Monopoly Moneyball</div>
 <div class="mm-sub">Data-driven property investment · 100,000 simulated turns · 22 properties · 48 development strategies</div>
 <div style="margin-top:18px;padding-top:14px;border-top:1px solid #36554e;">
@@ -140,14 +144,15 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.sidebar.header('Investment Parameters')
-budget = st.sidebar.number_input('Investment Budget ($)', min_value=0, max_value=20000, value=3000, step=10, key='budget')
-houses = st.sidebar.slider('Available Houses',0,32,32)
-hotels = st.sidebar.slider('Available Hotels',0,12,12)
-st.sidebar.caption('Maximize expected rental income subject to capital and final building inventory constraints.')
-
-page = st.radio('Explore Moneyball', ['Portfolio Optimizer','Board Analytics','Investment Analysis','Statistical Validation','Methodology'], horizontal=True, label_visibility='collapsed')
+page = st.radio('Explore Moneyball', ['Live Game Advisor','Portfolio Optimizer','Board Analytics','Investment Analysis','Statistical Validation','Methodology'], horizontal=True, label_visibility='collapsed')
 st.divider()
+
+if page == 'Portfolio Optimizer':
+    st.sidebar.header('Investment Parameters')
+    budget = st.sidebar.number_input('Investment Budget ($)', min_value=0, max_value=20000, value=3000, step=10, key='budget')
+    houses = st.sidebar.slider('Available Houses',0,32,32)
+    hotels = st.sidebar.slider('Available Hotels',0,12,12)
+    st.sidebar.caption('Maximize expected rental income subject to capital and final building inventory constraints.')
 
 if page == 'Portfolio Optimizer':
     with st.spinner('Optimizing portfolio...'):
@@ -198,13 +203,90 @@ if page == 'Portfolio Optimizer':
             st.warning('Both building limits are reached. Additional capital alone may not improve rent.')
         if cost==budget: st.info('All available capital has been allocated.')
 
+elif page == 'Live Game Advisor':
+    st.header('Live Game Development Advisor')
+    st.write('Enter your actual game state to find a legal sequence of building purchases that increases expected rent.')
+    st.caption('Only colored properties are modeled. No trades, building sales or mortgage repayments.')
+    a,b = st.columns(2)
+    cash = a.number_input('Cash on hand ($)', 0, 100000, 1200, step=50, key='advisor_cash')
+    reserve = b.number_input('Minimum cash reserve ($)', 0, 100000, 300, step=50, key='advisor_reserve')
+    st.metric('Spendable cash', f'${max(0,cash-reserve):,}')
+    st.subheader('1. Select properties you own')
+    owned = []
+    for start_group in range(0, len(COLORS), 4):
+        for col, group in zip(st.columns(4), list(COLORS)[start_group:start_group+4]):
+            fg = '#111' if group in ['Light Blue','Yellow','Orange','Green'] else '#fff'
+            col.markdown(f'<div style="background:{COLORS[group]};color:{fg};padding:8px;border-radius:6px;font-weight:700">{group}</div>', unsafe_allow_html=True)
+            for i,p in properties.items():
+                if p['color_group'] == group and col.checkbox(p['name'], key=f'advisor_owned_{i}'):
+                    owned.append(i)
+    monopolies = identify_monopolies(owned)
+    st.write('Complete monopolies: ' + (', '.join(monopolies) if monopolies else 'None'))
+    mortgaged = st.multiselect('Mortgaged properties', owned, format_func=lambda i: properties[i]['name'], key='advisor_mortgages')
+    st.subheader('2. Existing buildings')
+    current = {}
+    for group in monopolies:
+        members = [i for i in owned if properties[i]['color_group'] == group]
+        st.write(f'**{group}**')
+        for col,i in zip(st.columns(len(members)), members):
+            current[i] = col.selectbox(properties[i]['name'], list(range(6)), format_func=development, key=f'advisor_level_{i}')
+    used_houses = sum(v for v in current.values() if v < 5)
+    used_hotels = sum(v == 5 for v in current.values())
+    st.subheader('3. Buildings still available at the bank')
+    st.caption('Subtract buildings owned by opponents as well as your own. The defaults assume opponents own none.')
+    if used_houses > 32 or used_hotels > 12:
+        st.error('Your existing buildings exceed the total bank supply.')
+        st.stop()
+    a,b = st.columns(2)
+    max_h, max_t = 32-used_houses, 12-used_hotels
+    bank_h = a.number_input('Bank houses', 0, max_h, max_h, key=f'advisor_h_{max_h}')
+    bank_t = b.number_input('Bank hotels', 0, max_t, max_t, key=f'advisor_t_{max_t}')
+    eligible = [g for g in monopolies if not any(properties[i]['color_group']==g for i in mortgaged)]
+    # Conservative workload bound until large-state performance is benchmarked.
+    from math import prod
+    state_bound = prod(1 + 5*(2**sum(properties[i]['color_group']==g for i in owned)-1) for g in eligible)
+    if state_bound > 250000:
+        st.warning('This game has too many eligible development states for the current online solver. Large portfolios are temporarily unsupported.')
+    signature = (tuple(owned), tuple(sorted(current.items())), cash, reserve, bank_h, bank_t, tuple(sorted(mortgaged)))
+    if st.button('Optimize development', type='primary', disabled=state_bound > 250000):
+        st.session_state['advisor_run'] = signature
+    if state_bound <= 250000 and st.session_state.get('advisor_run') == signature:
+        try:
+            with st.spinner('Searching legal construction sequences...'):
+                result = solve_advisor(owned, current, counts, cash, reserve, bank_h, bank_t, mortgaged)
+        except ValueError as exc:
+            st.error(str(exc))
+        else:
+            st.subheader('Recommended investment')
+            for col,label,value in zip(st.columns(4), ['Construction cost','Cash remaining','Expected rent / landing','Additional rent / landing'], [f"${result['total_spent']:,}",f"${result['remaining_cash']:,}",f"${result['final_expected_rent']:.2f}",f"${result['expected_rent_gain']:.2f}"]):
+                col.metric(label,value)
+            st.caption('Expected rent is averaged over recorded board landings; it is not guaranteed income or profit.')
+            comparison = pd.DataFrame({'Scenario':['Before','After'], 'Expected rent ($)':[result['current_expected_rent'],result['final_expected_rent']]})
+            st.plotly_chart(px.bar(comparison,x='Scenario',y='Expected rent ($)',text_auto='.2f',title='Expected rental income per landing'),use_container_width=True,theme=None)
+            moves = result['recommendations']
+            if not moves:
+                st.info('No rent-improving legal building purchases found within your constraints.')
+            else:
+                st.subheader('Construction order')
+                rows = [{'Step':j,'Property':m['property'],'From':development(m['from_level']),'To':development(m['to_level']),'Cost ($)':m['cost'],'Cash left ($)':m['cash_remaining'],'Bank houses':m['houses_remaining'],'Bank hotels':m['hotels_remaining']} for j,m in enumerate(moves,1)]
+                df_moves = pd.DataFrame(rows)
+                st.dataframe(df_moves,hide_index=True,use_container_width=True)
+                st.download_button('Download construction plan',df_moves.to_csv(index=False),'development_plan.csv','text/csv')
+            st.subheader('Final property development')
+            for group in monopolies:
+                st.markdown(f'**{group}**')
+                members = [i for i in owned if properties[i]['color_group']==group]
+                for col,i in zip(st.columns(len(members)),members):
+                    col.metric(properties[i]['name'],development(result['final_development'][i]),f"Before: {development(current.get(i,0))}",delta_color='off')
+            st.caption(f"States evaluated: {result['states_evaluated']:,} · Bank houses remaining: {result['remaining_houses']} · Bank hotels remaining: {result['remaining_hotels']}")
+
 elif page == 'Board Analytics':
     st.header('Where do players land?')
     for col,label,value in zip(st.columns(4),['Simulated Turns','Dice Rolls','Recorded Landings','Jail Visits'],[sim['num_turns'],sim['total_rolls'],sum(counts),sim['jail_visits']]):
         col.metric(label,f'{value:,}')
     st.plotly_chart(board_chart(board),use_container_width=True, theme=None)
-    st.caption('Hover over a square for its simulated probability and property details. Darker squares indicate more frequent recorded landings.')
-    fig = px.bar(board,x='Board Position',y='Probability (%)',title='Landing probability by board position')
+    st.caption('Hover over a square for its simulated probability and property details. Color intensity indicates recorded landing frequency.')
+    fig = px.bar(board,x='Board Index',y='Probability (%)',title='Landing probability by board position')
     fig.add_hline(y=2.5,line_dash='dash',annotation_text='Uniform reference: 2.5%')
     st.plotly_chart(fig,use_container_width=True, theme=None)
     st.subheader('Most visited spaces')
@@ -287,13 +369,15 @@ else:
     st.subheader('4. Statistical Validation')
     st.write('Use convergence analysis and 30 independently seeded runs to measure sampling variability and investment ranking stability.')
     st.latex(r'\bar p\ \pm\ t_{0.975,29}\frac{s}{\sqrt{30}}')
+    st.subheader('5. Live Game Advisor')
+    st.write('Memoized search explores legal building purchases from the current ownership and development state. Each move respects even building, available bank inventory and spendable cash. The objective is incremental expected rent.')
     st.subheader('Assumptions and Limitations')
-    st.markdown('''- Complete color groups are acquired at listed prices and developed equally.
+    st.markdown('''- In the original Portfolio Optimizer, complete color groups are acquired at listed prices and developed equally.
 - Undeveloped monopolies receive double base rent.
-- Building constraints represent final inventory, not legal construction order.
+- The original Portfolio Optimizer uses final inventory; the Live Game Advisor checks each construction move.
 - Chance and Community Chest use simplified card models.
 - Railroads and utilities are not investment candidates.
-- Trading, mortgages, bankruptcy, opponent ownership and multiplayer competition are not modeled.
+- The Live Game Advisor excludes mortgaged groups from construction and uses actual player ownership. Trades, mortgage repayments, bankruptcy and opponent-specific movement are not modeled.
 - Expected rent is per recorded board landing, not per turn or realized profit.
 - Results are optimal only within the modeled strategies and constraints.''')
 

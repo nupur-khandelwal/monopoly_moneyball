@@ -1,20 +1,18 @@
 # Monopoly Moneyball
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B)](https://monopoly-moneyball.streamlit.app/)
 ![Python](https://img.shields.io/badge/Python-3776AB)
-![Tests](https://img.shields.io/badge/Tests-63%20Passing-brightgreen)
 
 **[Launch the Interactive Dashboard](https://monopoly-moneyball.streamlit.app/)**
 
 
-**A data-driven investment optimization engine for Monopoly, powered by Monte Carlo simulation and multidimensional dynamic programming.**
+**A Monopoly strategy and decision-support tool powered by Monte Carlo simulation, constrained optimization, and statistical analysis.**
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![Tests](https://img.shields.io/badge/tests-63%20passed-brightgreen)
 
 ## Overview
 
 Which Monopoly properties offer the best returns? How should a player allocate limited capital, houses, and hotels? Monopoly Moneyball uses simulation, statistical analysis, and mathematical optimization to answer these questions under an explicit investment model.
 
-The interactive dashboard lets users change their budget and building inventory and explore the resulting optimal portfolio.
+The dashboard offers two complementary tools: a theoretical portfolio optimizer for comparing investments across the board, and a Live Game Advisor for deciding what to build given actual property ownership, existing buildings, cash reserves, and bank inventory.
 
 ## Key findings
 
@@ -26,6 +24,7 @@ These are model-based results, not guaranteed returns in multiplayer games.
 
 ## Features
 
+- **Live Game Advisor:** Select owned and mortgaged properties, enter existing buildings and available cash, and receive an ordered sequence of legal construction moves that maximizes modeled incremental expected rent. Compare before-and-after rent, cash, and building inventory.
 - **Portfolio optimizer:** Interactive budget and building constraints, recommended investments, allocation charts and CSV export.
 - **Board analytics:** Landing probability heatmap and simulation statistics.
 - **Investment analysis:** Property rankings, six development levels, expected rent and marginal investment efficiency.
@@ -66,7 +65,19 @@ A dynamic programming state is indexed by `(cost, houses, hotels)`. For each gro
 
 This avoids explicitly enumerating all 7⁸ = 5,764,801 possible portfolios.
 
-### 4. Statistical validation
+### 4. Live Game Advisor: memoized state-space search
+
+The advisor identifies complete, unmortgaged color groups and represents their current development as a tuple of property levels (0 = undeveloped, 1–4 = houses, 5 = hotel). Each transition adds one development level to a least-developed property in its group, subject to available cash and bank inventory. Hotel conversions consume one hotel and return four houses to the bank.
+
+The objective is to maximize incremental expected rent:
+
+$$\Delta E=\sum_i \hat p_i [r_i(d_i^{final})-r_i(d_i^{initial})]$$
+
+Only additional construction costs count toward the budget; acquisition costs are sunk. The spending budget is `max(0, cash - cash_reserve)`. Memoization avoids recomputing states reached through different construction orders. The solver reconstructs an ordered sequence of feasible moves, rather than checking only final inventory.
+
+**Example:** A player owns Light Blue, Orange, and Boardwalk, with one house on each Orange property, $1,200 cash, a $300 reserve, and 20 houses and 12 hotels available at the bank. The reference run evaluates 486 states and recommends nine additional Orange houses for $900, raising expected rent per recorded landing from $8.78 to $70.58. Boardwalk remains undeveloped because Park Place is not owned.
+
+### 5. Statistical validation
 
 The project compares landing estimates from 100 to 1,000,000 simulated turns and evaluates 30 independent simulations of 100,000 turns each (3 million turns total). Across the independent runs, pointwise 95% t confidence intervals quantify uncertainty in estimated mean landing probabilities. Rank stability measures how sensitive investment rankings are to sampling variation.
 
@@ -81,20 +92,6 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-## Testing
-
-The backend test suite consists of 63 automated tests covering simulation mechanics, investment calculations, optimizer constraints, and statistical validation. Small-instance brute-force comparisons independently check optimizer optimality.
-
-```bash
-python -m pytest tests -v
-```
-
-Optional coverage report:
-
-```bash
-python -m pytest tests --cov=board_simulator --cov=analysis --cov=optimization --cov=validation --cov-report=term-missing
-```
-
 ## Project structure
 
 ```text
@@ -107,30 +104,32 @@ monopoly_moneyball/
 ├── property_data.py       # Prices and rent schedules
 ├── analysis.py            # Investment and development analysis
 ├── optimization.py        # Dynamic programming optimizer
+├── game_advisor.py        # Ownership-aware construction optimizer
 ├── validation.py          # Statistical validation
 ├── visualizations.py      # Analysis plots
 ├── convergence_analysis.png
 ├── property_analysis.csv
 ├── strategy_stability.csv
-├── requirements.txt
-└── tests/                 # Automated backend tests
+└── requirements.txt
 ```
 
 ## Assumptions and limitations
 
-- Complete color groups can be bought at listed prices, and development is equal within a group.
+- The theoretical portfolio optimizer assumes complete color groups can be bought at listed prices and developed equally.
 - Expected rent is measured per recorded board landing, not per turn or as realized profit.
-- Building limits describe final inventory, not legal construction sequences.
-- Trading, mortgages, competing ownership, bankruptcy and multiplayer cash flows are not modeled.
+- The theoretical optimizer constrains final inventory only; the Live Game Advisor checks intermediate construction steps.
+- The advisor supports existing mortgages and ownership of colored properties, but does not model trading, mortgage repayment, building sales, auctions, competing bids for scarce buildings, bankruptcy or multiplayer cash flows. Railroads and utilities are excluded from investment recommendations.
+- The advisor uses fixed simulated landing probabilities rather than opponents’ current positions and assumes no changes to the game state during the recommended construction sequence.
+- Large development searches can be computationally expensive; the dashboard restricts workload and does not support all large game states.
 - The card model is simplified relative to physical deck play.
 - Confidence intervals quantify simulation uncertainty, not uncertainty due to model assumptions.
 
 ## Future work
 
-Explore multiplayer simulation, partial ownership and trading, construction-order constraints, and sensitivity analysis across different jail strategies.
+Explore trade valuation, multiplayer risk, more scalable development optimization, and sensitivity analysis across different jail strategies.
 
 ## Technology stack
 
-Python · Pandas · NumPy · Matplotlib · Plotly · Streamlit · pytest · Git
+Python · Pandas · NumPy · Matplotlib · Plotly · Streamlit · Git
 
 An independent educational project, not affiliated with the publishers of Monopoly.
