@@ -1,4 +1,6 @@
 import random
+import base64
+from pathlib import Path
 import re
 from html import escape
 import pandas as pd
@@ -577,36 +579,47 @@ elif page == 'Statistical Validation':
 
 elif page == 'About Me':
     st.header('About me')
-    left, right = st.columns([2,1])
-    with left:
-        st.subheader('Hi, I’m Nupur Khandelwal')
-        st.write('I’m a computer science student at Columbia University interested in software engineering, data science and using math to solve interesting problems. My background in robotics taught me to enjoy building things that combine technical ideas with practical decisions.')
-        st.subheader('Why Monopoly?')
-        st.write('I enjoy strategy games, and Monopoly is a particularly interesting mix of probability, resource management and decision-making. I wanted to see whether I could turn the question of what to buy or build next into a mathematical problem, then make the answer accessible to anyone playing the game.')
-        st.subheader('What I learned')
-        st.write('This project gave me an opportunity to work with Python, simulation, statistical analysis and optimization. I explored how dynamic programming and memoized search can reduce repeated work, and how assumptions about a game affect the usefulness of a model. I also worked on turning numerical results into an interactive interface. I used AI-assisted development and testing as part of the process.')
-        st.subheader('What I hope to achieve')
-        st.write('I want to keep developing my skills in software engineering and data science, especially through projects that make complex information easier to use. I hope to apply those skills to real-world problems and learn from experienced engineers through internship opportunities.')
-    with right:
-        st.markdown("""<div class="mm-about-art">
-        <svg viewBox="0 0 320 180" role="img" aria-label="Illustration of dice, a property deed and houses" xmlns="http://www.w3.org/2000/svg">
-        <rect x="80" y="12" width="158" height="150" fill="#D5E2CF" stroke="#465743" stroke-width="2"/>
-        <rect x="88" y="20" width="142" height="38" fill="#F7941D" stroke="#465743"/>
-        <text x="159" y="44" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="700" fill="#20251F">STRATEGY</text>
-        <path d="M100 77H218 M100 91H218 M100 105H218 M100 119H218" stroke="#81947A" stroke-width="2"/>
-        <g transform="translate(18 91) rotate(-12 32 32)"><rect width="64" height="64" rx="8" fill="#E6EBDD" stroke="#465743" stroke-width="2"/><g fill="#20251F"><circle cx="15" cy="15" r="5"/><circle cx="49" cy="15" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="15" cy="49" r="5"/><circle cx="49" cy="49" r="5"/></g></g>
-        <g fill="#38834C" stroke="#235631" stroke-width="2"><path d="M205 139l20-18 20 18v27h-40z"/><path d="M251 139l20-18 20 18v27h-40z"/></g>
-        </svg><h3>FROM BOARD GAMES TO CODE</h3><p>Turning curiosity about strategy into a mathematical model.</p></div>
-        <div class="mm-about-art"><svg viewBox="0 0 320 115" role="img" aria-label="Illustrative code to data to decision workflow" xmlns="http://www.w3.org/2000/svg">
-        <g fill="none" stroke="#465743" stroke-width="2"><rect x="8" y="12" width="84" height="70"/><rect x="118" y="12" width="84" height="70"/><rect x="228" y="12" width="84" height="70"/><path d="M96 47h17m-5-5 5 5-5 5M206 47h17m-5-5 5 5-5 5"/></g>
-        <path d="M35 32l-12 15 12 15m30-30 12 15-12 15m-10-35-10 40" fill="none" stroke="#386B48" stroke-width="3"/>
-        <g fill="#386B48"><rect x="131" y="49" width="13" height="22"/><rect x="153" y="36" width="13" height="35"/><rect x="175" y="24" width="13" height="47"/></g>
-        <path d="M248 47l15 15 30-34" fill="none" stroke="#B91E28" stroke-width="5"/>
-        <g font-family="Josefin Sans, sans-serif" font-size="12" font-weight="700" fill="#20251F" text-anchor="middle"><text x="50" y="103">CODE</text><text x="160" y="103">DATA</text><text x="270" y="103">DECISIONS</text></g></svg><h3>WHAT I ENJOY BUILDING</h3><p>Software that turns complex information into useful decisions.</p></div>
-        <div class="mm-story"><h2>AT A GLANCE</h2><p>Columbia University<br>Computer Science · Class of 2030</p><p>Software engineering, data science, robotics and strategy games.</p></div>""", unsafe_allow_html=True)
-        st.markdown('[GitHub profile](https://github.com/nupur-khandelwal) · [LinkedIn](https://linkedin.com/in/nupur-khandelwal-columbia-cs)')
-        st.markdown('[Project source code](https://github.com/nupur-khandelwal/monopoly_moneyball)')
-        st.button('Try the Live Game Advisor →', key='about_advisor', on_click=navigate, args=('Live Game Advisor',), type='primary')
+    photo_dir = Path(__file__).resolve().parent / 'assets'
+
+    def personal_photo(filename, caption, width=300):
+        path = photo_dir / filename
+        if path.is_file():
+            encoded = base64.b64encode(path.read_bytes()).decode('ascii')
+            st.markdown(
+                f'<figure style="margin:12px auto 20px;text-align:center;max-width:{width}px;width:100%;">'
+                f'<img src="data:image/jpeg;base64,{encoded}" alt="{escape(caption, quote=True)}" '
+                f'style="display:block;width:100%;height:auto;max-height:240px;object-fit:contain;margin:0 auto;">'
+                f'<figcaption style="color:#151915;font-family:Roboto Condensed,sans-serif;font-size:16px;line-height:1.35;margin-top:8px;text-align:center;">{escape(caption)}</figcaption></figure>',
+                unsafe_allow_html=True,
+            )
+        else:
+            st.markdown(f'<p style="text-align:center;color:#151915;">{escape(caption)} (Photo unavailable)</p>', unsafe_allow_html=True)
+
+    st.subheader('Hi, I’m Nupur Khandelwal')
+    st.markdown('I’m a **computer science student at Columbia University** interested in **software engineering, data science** and using math and logic to solve interesting problems. My background as a **captain in high school robotics (FRC 4450)** sparked my interest in **decision science** (how individuals and organizations make practical decisions under uncertainty!).')
+    _, robotics_col, campus_col, _ = st.columns([1, 1.5, 1.5, 1], gap='small')
+    with robotics_col:
+        personal_photo('robotics.jpg', 'My robotics team after PNW championships in my senior year!', width=330)
+    with campus_col:
+        personal_photo('columbia.jpg', 'A very picturesque Columbia University sunset', width=180)
+
+    st.subheader('Why Monopoly?')
+    st.markdown('Over the pandemic, my dad and I probably played **over 500 games of Monopoly**. At just 12 years old, I wasn’t ever able to defeat my dad, who had years of real-life experience managing risks. That is, until I started doing my own research about Monopoly on YouTube, which led me to many Monopoly Tips & Tricks videos, as well as **college-level game theory tutorials** that went way over my head. Once I started applying what I learned, **I immediately improved**.')
+    st.markdown('This **simulation and advisor tool** is something I wish I had when I was losing to my dad for the hundredth time. It combines the basics of what I learned back in middle school with knowledge from **AP Statistics in high school**, programming knowledge from my whole life, and my recently acquired **data science and analytical skills** to help users find **better development strategies** and make more informed investments in every high-stakes family game of Monopoly.')
+    _, childhood_col, monopoly_col, _ = st.columns([1, 1.5, 1.5, 1], gap='small')
+    with childhood_col:
+        personal_photo('dad.jpg', 'My dad and I before the Monopoly rivalry', width=300)
+    with monopoly_col:
+        personal_photo('monopoly_family.jpg', 'My dad’s smug face as he wins yet again', width=300)
+
+    st.subheader('What I learned')
+    st.markdown('Despite having coded my entire life (from block coding little stories in **Scratch** to making multi-class architecture for **custom Java board games**), I’ve **never designed or launched a website** before this project. I learned how to use **Streamlit in Python**, how to improve **UI/UX**, and how to **separate the front end from the back end**. Using **AI assistance** during development taught me how to prompt with more detail and think through major architecture and features before turning to ChatGPT.')
+    st.markdown('I also explored **dynamic programming and memoized search** (breaking complex problems into smaller subproblems and storing results for efficiency). The portfolio optimizer uses dynamic programming instead of explicitly enumerating **5.76 million possible portfolios**, while the **Live Game Advisor uses memoized search** to find **legal construction sequences** without repeatedly solving the same subproblems.')
+    st.markdown('I continued working with **NumPy, Matplotlib, pandas, pytest** and other Python libraries. This is the **most technical project I’ve made**, and I’m happy to put my junior year AP Statistics knowledge to good use!')
+    st.subheader('Reach Out')
+    st.markdown('If you have any questions about the project, or want to chat, you can email me at **[nk3302@columbia.edu](mailto:nk3302@columbia.edu)**.')
+    st.markdown('[GitHub](https://github.com/nupur-khandelwal) · [LinkedIn](https://linkedin.com/in/nupur-khandelwal-columbia-cs) · [Project source code](https://github.com/nupur-khandelwal/monopoly_moneyball)')
+    st.button('Try the Live Game Advisor →', key='about_advisor', on_click=navigate, args=('Live Game Advisor',), type='primary')
 
 elif page == 'Methodology':
     st.header('Methodology')
