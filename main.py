@@ -1,6 +1,7 @@
 
 import random
 import pandas as pd
+import plotly.express as px
 
 from board_simulator import simulate_monopoly
 from analysis import analyze_properties

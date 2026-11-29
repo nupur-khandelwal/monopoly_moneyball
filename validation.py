@@ -7,7 +7,6 @@ import math
 from analysis import compare_color_group_strategies
 from property_data import properties
 
-
 def analyze_convergence(sample_sizes):
     results = []
     board_spaces = [10,18,19,24,39]
@@ -57,18 +56,23 @@ def calculate_confidence_intervals(independent_df):
     results = []
 
     for board_index, group in independent_df.groupby("Board Index"):
-        space = board_names[board_index]    
+
+        space = board_names[board_index]
+
         probabilities = group["Landing Probability"]
 
         n = len(probabilities)
         mean = probabilities.mean()
         std = probabilities.std()
-        standard_error = std/(math.sqrt(n))
-        margin_of_error = 2.045 * standard_error #2.045 is the critical t-value for a 95% confidence interval with 29 degrees of freedom
+
+        standard_error = std / math.sqrt(n)
+        margin_of_error = 2.045 * standard_error
+
         lower_bound = mean - margin_of_error
         upper_bound = mean + margin_of_error
 
         results.append({
+            "Board Index": board_index,
             "Space": space,
             "Mean Probability": mean,
             "Standard Deviation": std,
@@ -83,7 +87,7 @@ def calculate_confidence_intervals(independent_df):
     return df.sort_values(
         by="Mean Probability",
         ascending=False
-    )
+    ).reset_index(drop=True)
 
 def analyze_strategy_stability(independent_df):
     results = []
