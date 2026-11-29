@@ -1,4 +1,10 @@
 # Monopoly Moneyball
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B)](https://monopoly-moneyball.streamlit.app/)
+![Python](https://img.shields.io/badge/Python-3776AB)
+![Tests](https://img.shields.io/badge/Tests-63%20Passing-brightgreen)
+
+**[Launch the Interactive Dashboard](https://monopoly-moneyball.streamlit.app/)**
+
 
 **A data-driven investment optimization engine for Monopoly, powered by Monte Carlo simulation and multidimensional dynamic programming.**
 

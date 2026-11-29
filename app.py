@@ -15,6 +15,7 @@ from validation import (analyze_convergence, run_independent_simulations,
                         summarize_strategy_stability)
 
 st.set_page_config(page_title='Monopoly Moneyball', page_icon='🎲', layout='wide')
+
 # Visual identity: charcoal, emerald and classic property colors.
 st.markdown("""<style>
 :root {color-scheme: dark;}
@@ -121,7 +122,24 @@ board = pd.DataFrame({'Board Index':range(40),'Space':board_names,'Landings':cou
 board['Probability (%)'] = board['Landings']/sum(counts)*100
 board['Label'] = board['Board Index'].astype(str)+' · '+board['Space']
 
-st.markdown("""<div class="mm-hero"><div class="mm-kicker">MONTE CARLO / INVESTMENT LAB</div><div class="mm-title">Monopoly Moneyball</div><div class="mm-sub">Data-driven property investment · 100,000 simulated turns · 22 properties · 48 development strategies</div></div>""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="mm-hero">
+<div class="mm-kicker">MONTE CARLO / INVESTMENT LAB</div>
+<div class="mm-title">Monopoly Moneyball</div>
+<div class="mm-sub">Data-driven property investment · 100,000 simulated turns · 22 properties · 48 development strategies</div>
+<div style="margin-top:18px;padding-top:14px;border-top:1px solid #36554e;">
+<div style="font-size:17px;font-weight:600;color:#f1f7f5;">Developed by Nupur Khandelwal</div>
+<div style="font-size:14px;color:#c4d4dc;margin-top:4px;">Computer Science Freshman at Columbia University</div>
+<div style="margin-top:10px;font-size:14px;">
+<a href="https://github.com/nupur-khandelwal" target="_blank" style="color:#79e5b5;text-decoration:none;font-weight:600;">GitHub ↗</a>
+<span style="color:#94a3b8;margin:0 10px;">|</span>
+<a href="https://linkedin.com/in/nupur-khandelwal-columbia-cs" target="_blank" style="color:#79e5b5;text-decoration:none;font-weight:600;">LinkedIn ↗</a>
+</div>
+</div>
+</div>
+""", unsafe_allow_html=True)
+
 st.sidebar.header('Investment Parameters')
 budget = st.sidebar.number_input('Investment Budget ($)', min_value=0, max_value=20000, value=3000, step=10, key='budget')
 houses = st.sidebar.slider('Available Houses',0,32,32)
@@ -186,7 +204,7 @@ elif page == 'Board Analytics':
         col.metric(label,f'{value:,}')
     st.plotly_chart(board_chart(board),use_container_width=True, theme=None)
     st.caption('Hover over a square for its simulated probability and property details. Darker squares indicate more frequent recorded landings.')
-    fig = px.bar(board,x='Label',y='Probability (%)',title='Landing probability by board position')
+    fig = px.bar(board,x='Board Position',y='Probability (%)',title='Landing probability by board position')
     fig.add_hline(y=2.5,line_dash='dash',annotation_text='Uniform reference: 2.5%')
     st.plotly_chart(fig,use_container_width=True, theme=None)
     st.subheader('Most visited spaces')
