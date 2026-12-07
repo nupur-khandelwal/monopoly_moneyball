@@ -1,8 +1,9 @@
 # Monopoly Moneyball
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B)](https://monopoly-moneyball.streamlit.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-228B22)](https://nupur-khandelwal.github.io/monopoly_moneyball/)
 ![Python](https://img.shields.io/badge/Python-3776AB)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 
-**[Launch the Interactive Dashboard](https://monopoly-moneyball.streamlit.app/)**
+**[Launch the Interactive Dashboard](https://nupur-khandelwal.github.io/monopoly_moneyball/)**
 
 
 **A Monopoly strategy and decision-support tool powered by Monte Carlo simulation, constrained optimization, and statistical analysis.**
@@ -14,17 +15,19 @@ Which Monopoly properties offer the best returns? How should a player allocate l
 
 The dashboard offers two complementary tools: a theoretical portfolio optimizer for comparing investments across the board, and a Live Game Advisor for deciding what to build given actual property ownership, existing buildings, cash reserves, and bank inventory.
 
+The live website is hosted on GitHub Pages. Python generates the simulation and statistical data, which are exported as JSON; JavaScript runs the interactive optimization algorithms directly in the browser. No running Python server or app wake-up is required.
+
 ## Key findings
 
 - Orange ranked first in maximum investment efficiency in all 30 independent simulation runs; Light Blue ranked second in all 30.
-- Under a $3,000 budget and full building inventory, the reference optimizer invested $2,980 in Orange hotels and Light Blue properties with four houses each, generating $114.68 in expected rent per recorded landing.
-- With ample capital, building supply can become a stronger constraint than money. The reference model reaches $525.34 in expected rent with $16,990 invested, 32 houses and 12 hotels.
+- Under a $3,000 budget and full building inventory, the original Python reference optimizer invested $2,980 in Orange hotels and Light Blue properties with four houses each, generating $114.68 in expected rent per recorded landing.
+- With ample capital, building supply can become a stronger constraint than money. The original Python reference model reaches $525.34 in expected rent with $16,990 invested, 32 houses and 12 hotels.
 
 These are model-based results, not guaranteed returns in multiplayer games.
 
 ## Features
 
-- **Live Game Advisor:** Select owned and mortgaged properties, enter existing buildings and available cash, and receive an ordered sequence of legal construction moves that maximizes modeled incremental expected rent. Compare before-and-after rent, cash, and building inventory.
+- **Live Game Advisor:** Select owned, unmortgaged properties, enter existing buildings and available cash, and receive an ordered sequence of legal construction moves that maximizes modeled incremental expected rent. Compare before-and-after rent, cash, and building inventory.
 - **Portfolio optimizer:** Interactive budget and building constraints, recommended investments, allocation charts and CSV export.
 - **Board analytics:** Landing probability heatmap and simulation statistics.
 - **Investment analysis:** Property rankings, six development levels, expected rent and marginal investment efficiency.
@@ -75,7 +78,7 @@ $$\Delta E=\sum_i \hat p_i [r_i(d_i^{final})-r_i(d_i^{initial})]$$
 
 Only additional construction costs count toward the budget; acquisition costs are sunk. The spending budget is `max(0, cash - cash_reserve)`. Memoization avoids recomputing states reached through different construction orders. The solver reconstructs an ordered sequence of feasible moves, rather than checking only final inventory.
 
-**Example:** A player owns Light Blue, Orange, and Boardwalk, with one house on each Orange property, $1,200 cash, a $300 reserve, and 20 houses and 12 hotels available at the bank. The reference run evaluates 486 states and recommends nine additional Orange houses for $900, raising expected rent per recorded landing from $8.78 to $70.58. Boardwalk remains undeveloped because Park Place is not owned.
+**Example:** A player owns Light Blue, Orange, and Boardwalk, with one house on each Orange property, $1,200 cash, a $300 reserve, and 20 houses and 12 hotels available at the bank. The original Python reference run evaluates 486 states and recommends nine additional Orange houses for $900, raising expected rent per recorded landing from $8.78 to $70.58. Boardwalk remains undeveloped because Park Place is not owned.
 
 ### 5. Statistical validation
 
@@ -85,9 +88,26 @@ The project compares landing estimates from 100 to 1,000,000 simulated turns and
 
 ## Running locally
 
+To serve the static website locally (using the committed JSON data):
+
 ```bash
 git clone https://github.com/nupur-khandelwal/monopoly_moneyball.git
 cd monopoly_moneyball
+python -m http.server 8000 --directory docs
+```
+
+Open http://localhost:8000 in your browser. No Python packages are required for this step.
+
+To regenerate the statistical data after changing the Python model:
+
+```bash
+python -m pip install -r requirements.txt
+python export_data.py
+```
+
+The original Streamlit implementation is retained and can be run locally with:
+
+```bash
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
@@ -96,7 +116,16 @@ python -m streamlit run app.py
 
 ```text
 monopoly_moneyball/
-├── app.py                 # Interactive Streamlit dashboard
+├── docs/                  # GitHub Pages website
+│   ├── index.html         # Website entry point
+│   ├── styles.css         # Interface styling
+│   ├── js/
+│   │   ├── app.js         # Pages, charts and interactive controls
+│   │   └── engine.js      # Browser-based optimization
+│   ├── data/              # Exported JSON results
+│   └── assets/            # Website images
+├── export_data.py         # Generate JSON data for the website
+├── app.py                 # Original Streamlit dashboard
 ├── main.py                # Command-line analysis
 ├── board_simulator.py     # Monte Carlo simulation
 ├── board_data.py          # Board space definitions
@@ -118,9 +147,9 @@ monopoly_moneyball/
 - The theoretical portfolio optimizer assumes complete color groups can be bought at listed prices and developed equally.
 - Expected rent is measured per recorded board landing, not per turn or as realized profit.
 - The theoretical optimizer constrains final inventory only; the Live Game Advisor checks intermediate construction steps.
-- The advisor supports existing mortgages and ownership of colored properties, but does not model trading, mortgage repayment, building sales, auctions, competing bids for scarce buildings, bankruptcy or multiplayer cash flows. Railroads and utilities are excluded from investment recommendations.
+- The browser-based advisor assumes selected colored properties are unmortgaged; it does not model trading, mortgage repayment, building sales, auctions, competing bids for scarce buildings, bankruptcy or multiplayer cash flows. Railroads and utilities are excluded from investment recommendations.
 - The advisor uses fixed simulated landing probabilities rather than opponents’ current positions and assumes no changes to the game state during the recommended construction sequence.
-- Large development searches can be computationally expensive; the dashboard restricts workload and does not support all large game states.
+- Large development searches can be computationally expensive; large game states may be slow or exceed practical browser limits.
 - The card model is simplified relative to physical deck play.
 - Confidence intervals quantify simulation uncertainty, not uncertainty due to model assumptions.
 
@@ -130,6 +159,8 @@ Explore trade valuation, multiplayer risk, more scalable development optimizatio
 
 ## Technology stack
 
-Python · Pandas · NumPy · Matplotlib · Plotly · Streamlit · Git
+Python · pandas · NumPy · Matplotlib · JavaScript · HTML · CSS · Plotly.js · Git · GitHub Pages
+
+Original dashboard: Streamlit and Plotly for Python.
 
 An independent educational project, not affiliated with the publishers of Monopoly.
