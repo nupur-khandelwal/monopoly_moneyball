@@ -96,3 +96,6 @@ input[type="submit"]:hover:not(:disabled),
 .methodology mjx-container[display="true"] {
     margin: 0.8em 0 !important;
 }
+#result {
+    scroll-margin-top: 80px;
+}

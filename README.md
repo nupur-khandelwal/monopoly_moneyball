@@ -1,7 +1,5 @@
 # Monopoly Moneyball
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-228B22)](https://nupur-khandelwal.github.io/monopoly_moneyball/)
-![Python](https://img.shields.io/badge/Python-3776AB)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
+
 
 **[Launch the Interactive Dashboard](https://nupur-khandelwal.github.io/monopoly_moneyball/)**
 
@@ -153,9 +151,7 @@ monopoly_moneyball/
 - The card model is simplified relative to physical deck play.
 - Confidence intervals quantify simulation uncertainty, not uncertainty due to model assumptions.
 
-## Future work
 
-Explore trade valuation, multiplayer risk, more scalable development optimization, and sensitivity analysis across different jail strategies.
 
 ## Technology stack
 
