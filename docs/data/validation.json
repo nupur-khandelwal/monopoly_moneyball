@@ -1,0 +1,615 @@
+{
+    "num_runs": 30,
+    "turns_per_run": 100000,
+    "convergence": [
+        {
+            "Sample Size": 100,
+            "Space": "Jail",
+            "Landing Probability": 0.0344827586
+        },
+        {
+            "Sample Size": 100,
+            "Space": "Tennessee Avenue",
+            "Landing Probability": 0.0344827586
+        },
+        {
+            "Sample Size": 100,
+            "Space": "New York Avenue",
+            "Landing Probability": 0.0344827586
+        },
+        {
+            "Sample Size": 100,
+            "Space": "Illinois Avenue",
+            "Landing Probability": 0.025862069
+        },
+        {
+            "Sample Size": 100,
+            "Space": "Boardwalk",
+            "Landing Probability": 0.0344827586
+        },
+        {
+            "Sample Size": 1000,
+            "Space": "Jail",
+            "Landing Probability": 0.0673339399
+        },
+        {
+            "Sample Size": 1000,
+            "Space": "Tennessee Avenue",
+            "Landing Probability": 0.0282074613
+        },
+        {
+            "Sample Size": 1000,
+            "Space": "New York Avenue",
+            "Landing Probability": 0.0318471338
+        },
+        {
+            "Sample Size": 1000,
+            "Space": "Illinois Avenue",
+            "Landing Probability": 0.0291173794
+        },
+        {
+            "Sample Size": 1000,
+            "Space": "Boardwalk",
+            "Landing Probability": 0.0282074613
+        },
+        {
+            "Sample Size": 10000,
+            "Space": "Jail",
+            "Landing Probability": 0.0636338773
+        },
+        {
+            "Sample Size": 10000,
+            "Space": "Tennessee Avenue",
+            "Landing Probability": 0.0324551007
+        },
+        {
+            "Sample Size": 10000,
+            "Space": "New York Avenue",
+            "Landing Probability": 0.0299936184
+        },
+        {
+            "Sample Size": 10000,
+            "Space": "Illinois Avenue",
+            "Landing Probability": 0.0322727687
+        },
+        {
+            "Sample Size": 10000,
+            "Space": "Boardwalk",
+            "Landing Probability": 0.0269851399
+        },
+        {
+            "Sample Size": 100000,
+            "Space": "Jail",
+            "Landing Probability": 0.0618858191
+        },
+        {
+            "Sample Size": 100000,
+            "Space": "Tennessee Avenue",
+            "Landing Probability": 0.029753147
+        },
+        {
+            "Sample Size": 100000,
+            "Space": "New York Avenue",
+            "Landing Probability": 0.0303979801
+        },
+        {
+            "Sample Size": 100000,
+            "Space": "Illinois Avenue",
+            "Landing Probability": 0.0317058108
+        },
+        {
+            "Sample Size": 100000,
+            "Space": "Boardwalk",
+            "Landing Probability": 0.0264472417
+        },
+        {
+            "Sample Size": 1000000,
+            "Space": "Jail",
+            "Landing Probability": 0.0619163039
+        },
+        {
+            "Sample Size": 1000000,
+            "Space": "Tennessee Avenue",
+            "Landing Probability": 0.0299733635
+        },
+        {
+            "Sample Size": 1000000,
+            "Space": "New York Avenue",
+            "Landing Probability": 0.0294955049
+        },
+        {
+            "Sample Size": 1000000,
+            "Space": "Illinois Avenue",
+            "Landing Probability": 0.031612255
+        },
+        {
+            "Sample Size": 1000000,
+            "Space": "Boardwalk",
+            "Landing Probability": 0.0264339392
+        }
+    ],
+    "confidence_intervals": [
+        {
+            "Board Index": 10,
+            "Space": "Jail",
+            "Mean Probability": 0.0620478893,
+            "Standard Deviation": 0.0005886281,
+            "Standard Error": 0.0001074683,
+            "Margin of Error": 0.0002197727,
+            "Lower CI": 0.0618281167,
+            "Upper CI": 0.062267662
+        },
+        {
+            "Board Index": 24,
+            "Space": "Illinois Avenue",
+            "Mean Probability": 0.0316380461,
+            "Standard Deviation": 0.0003467726,
+            "Standard Error": 6.33117e-05,
+            "Margin of Error": 0.0001294725,
+            "Lower CI": 0.0315085736,
+            "Upper CI": 0.0317675186
+        },
+        {
+            "Board Index": 0,
+            "Space": "GO",
+            "Mean Probability": 0.0310199704,
+            "Standard Deviation": 0.0005376424,
+            "Standard Error": 9.81596e-05,
+            "Margin of Error": 0.0002007364,
+            "Lower CI": 0.0308192339,
+            "Upper CI": 0.0312207068
+        },
+        {
+            "Board Index": 25,
+            "Space": "B&O Railroad",
+            "Mean Probability": 0.0307089635,
+            "Standard Deviation": 0.0004070442,
+            "Standard Error": 7.43158e-05,
+            "Margin of Error": 0.0001519757,
+            "Lower CI": 0.0305569877,
+            "Upper CI": 0.0308609392
+        },
+        {
+            "Board Index": 20,
+            "Space": "Free Parking",
+            "Mean Probability": 0.0300008058,
+            "Standard Deviation": 0.0005049834,
+            "Standard Error": 9.21969e-05,
+            "Margin of Error": 0.0001885427,
+            "Lower CI": 0.0298122631,
+            "Upper CI": 0.0301893485
+        },
+        {
+            "Board Index": 18,
+            "Space": "Tennessee Avenue",
+            "Mean Probability": 0.0298345967,
+            "Standard Deviation": 0.0003500635,
+            "Standard Error": 6.39126e-05,
+            "Margin of Error": 0.0001307012,
+            "Lower CI": 0.0297038955,
+            "Upper CI": 0.0299652979
+        },
+        {
+            "Board Index": 19,
+            "Space": "New York Avenue",
+            "Mean Probability": 0.0297323331,
+            "Standard Deviation": 0.000492059,
+            "Standard Error": 8.98373e-05,
+            "Margin of Error": 0.0001837172,
+            "Lower CI": 0.0295486159,
+            "Upper CI": 0.0299160503
+        },
+        {
+            "Board Index": 5,
+            "Space": "Reading Railroad",
+            "Mean Probability": 0.0296664793,
+            "Standard Deviation": 0.0003660425,
+            "Standard Error": 6.68299e-05,
+            "Margin of Error": 0.0001366672,
+            "Lower CI": 0.0295298122,
+            "Upper CI": 0.0298031465
+        },
+        {
+            "Board Index": 16,
+            "Space": "St. James Place",
+            "Mean Probability": 0.0284555621,
+            "Standard Deviation": 0.0004243314,
+            "Standard Error": 7.7472e-05,
+            "Margin of Error": 0.0001584302,
+            "Lower CI": 0.028297132,
+            "Upper CI": 0.0286139923
+        },
+        {
+            "Board Index": 28,
+            "Space": "Water Works",
+            "Mean Probability": 0.0282346622,
+            "Standard Deviation": 0.0003675823,
+            "Standard Error": 6.7111e-05,
+            "Margin of Error": 0.0001372421,
+            "Lower CI": 0.0280974201,
+            "Upper CI": 0.0283719043
+        },
+        {
+            "Board Index": 15,
+            "Space": "Pennsylvania Railroad",
+            "Mean Probability": 0.0280223195,
+            "Standard Deviation": 0.0005374776,
+            "Standard Error": 9.81295e-05,
+            "Margin of Error": 0.0002006749,
+            "Lower CI": 0.0278216446,
+            "Upper CI": 0.0282229945
+        },
+        {
+            "Board Index": 21,
+            "Space": "Kentucky Avenue",
+            "Mean Probability": 0.0277742516,
+            "Standard Deviation": 0.0003626562,
+            "Standard Error": 6.62117e-05,
+            "Margin of Error": 0.0001354028,
+            "Lower CI": 0.0276388488,
+            "Upper CI": 0.0279096545
+        },
+        {
+            "Board Index": 12,
+            "Space": "Electric Company",
+            "Mean Probability": 0.0277678967,
+            "Standard Deviation": 0.0005470542,
+            "Standard Error": 9.9878e-05,
+            "Margin of Error": 0.0002042505,
+            "Lower CI": 0.0275636463,
+            "Upper CI": 0.0279721472
+        },
+        {
+            "Board Index": 11,
+            "Space": "St. Charles Place",
+            "Mean Probability": 0.0272112272,
+            "Standard Deviation": 0.0004608286,
+            "Standard Error": 8.41354e-05,
+            "Margin of Error": 0.0001720569,
+            "Lower CI": 0.0270391703,
+            "Upper CI": 0.0273832841
+        },
+        {
+            "Board Index": 23,
+            "Space": "Indiana Avenue",
+            "Mean Probability": 0.0271535253,
+            "Standard Deviation": 0.0005079361,
+            "Standard Error": 9.2736e-05,
+            "Margin of Error": 0.0001896452,
+            "Lower CI": 0.0269638801,
+            "Upper CI": 0.0273431704
+        },
+        {
+            "Board Index": 26,
+            "Space": "Atlantic Avenue",
+            "Mean Probability": 0.0270108776,
+            "Standard Deviation": 0.0005068574,
+            "Standard Error": 9.25391e-05,
+            "Margin of Error": 0.0001892424,
+            "Lower CI": 0.0268216352,
+            "Upper CI": 0.02720012
+        },
+        {
+            "Board Index": 31,
+            "Space": "Pacific Avenue",
+            "Mean Probability": 0.0268273672,
+            "Standard Deviation": 0.0003493535,
+            "Standard Error": 6.37829e-05,
+            "Margin of Error": 0.0001304361,
+            "Lower CI": 0.0266969311,
+            "Upper CI": 0.0269578033
+        },
+        {
+            "Board Index": 27,
+            "Space": "Ventnor Avenue",
+            "Mean Probability": 0.0266343876,
+            "Standard Deviation": 0.000488271,
+            "Standard Error": 8.91457e-05,
+            "Margin of Error": 0.0001823029,
+            "Lower CI": 0.0264520847,
+            "Upper CI": 0.0268166905
+        },
+        {
+            "Board Index": 39,
+            "Space": "Boardwalk",
+            "Mean Probability": 0.0263624455,
+            "Standard Deviation": 0.00041564,
+            "Standard Error": 7.58851e-05,
+            "Margin of Error": 0.0001551851,
+            "Lower CI": 0.0262072604,
+            "Upper CI": 0.0265176306
+        },
+        {
+            "Board Index": 32,
+            "Space": "North Carolina Avenue",
+            "Mean Probability": 0.0262915302,
+            "Standard Deviation": 0.000511325,
+            "Standard Error": 9.33547e-05,
+            "Margin of Error": 0.0001909105,
+            "Lower CI": 0.0261006198,
+            "Upper CI": 0.0264824407
+        },
+        {
+            "Board Index": 29,
+            "Space": "Marvin Gardens",
+            "Mean Probability": 0.0257905533,
+            "Standard Deviation": 0.0004994491,
+            "Standard Error": 9.11865e-05,
+            "Margin of Error": 0.0001864764,
+            "Lower CI": 0.0256040769,
+            "Upper CI": 0.0259770297
+        },
+        {
+            "Board Index": 14,
+            "Space": "Virginia Avenue",
+            "Mean Probability": 0.0256572854,
+            "Standard Deviation": 0.0004471374,
+            "Standard Error": 8.16358e-05,
+            "Margin of Error": 0.0001669451,
+            "Lower CI": 0.0254903403,
+            "Upper CI": 0.0258242306
+        },
+        {
+            "Board Index": 34,
+            "Space": "Pennsylvania Avenue",
+            "Mean Probability": 0.0250073551,
+            "Standard Deviation": 0.0004877645,
+            "Standard Error": 8.90532e-05,
+            "Margin of Error": 0.0001821138,
+            "Lower CI": 0.0248252413,
+            "Upper CI": 0.025189469
+        },
+        {
+            "Board Index": 35,
+            "Space": "Short Line",
+            "Mean Probability": 0.024346009,
+            "Standard Deviation": 0.0003643606,
+            "Standard Error": 6.65228e-05,
+            "Margin of Error": 0.0001360392,
+            "Lower CI": 0.0242099698,
+            "Upper CI": 0.0244820482
+        },
+        {
+            "Board Index": 17,
+            "Space": "Community Chest",
+            "Mean Probability": 0.0242660176,
+            "Standard Deviation": 0.0004390691,
+            "Standard Error": 8.01627e-05,
+            "Margin of Error": 0.0001639327,
+            "Lower CI": 0.0241020849,
+            "Upper CI": 0.0244299503
+        },
+        {
+            "Board Index": 33,
+            "Space": "Community Chest",
+            "Mean Probability": 0.0235429716,
+            "Standard Deviation": 0.0003751571,
+            "Standard Error": 6.8494e-05,
+            "Margin of Error": 0.0001400702,
+            "Lower CI": 0.0234029014,
+            "Upper CI": 0.0236830419
+        },
+        {
+            "Board Index": 4,
+            "Space": "Income Tax",
+            "Mean Probability": 0.0233596327,
+            "Standard Deviation": 0.0004372787,
+            "Standard Error": 7.98358e-05,
+            "Margin of Error": 0.0001632642,
+            "Lower CI": 0.0231963685,
+            "Upper CI": 0.0235228969
+        },
+        {
+            "Board Index": 8,
+            "Space": "Vermont Avenue",
+            "Mean Probability": 0.0231705942,
+            "Standard Deviation": 0.0004662037,
+            "Standard Error": 8.51168e-05,
+            "Margin of Error": 0.0001740638,
+            "Lower CI": 0.0229965304,
+            "Upper CI": 0.0233446579
+        },
+        {
+            "Board Index": 13,
+            "Space": "States Avenue",
+            "Mean Probability": 0.0230623136,
+            "Standard Deviation": 0.00034586,
+            "Standard Error": 6.31451e-05,
+            "Margin of Error": 0.0001291318,
+            "Lower CI": 0.0229331819,
+            "Upper CI": 0.0231914454
+        },
+        {
+            "Board Index": 9,
+            "Space": "Connecticut Avenue",
+            "Mean Probability": 0.0229973804,
+            "Standard Deviation": 0.0003580244,
+            "Standard Error": 6.5366e-05,
+            "Margin of Error": 0.0001336735,
+            "Lower CI": 0.0228637069,
+            "Upper CI": 0.0231310539
+        },
+        {
+            "Board Index": 6,
+            "Space": "Oriental Avenue",
+            "Mean Probability": 0.0227137487,
+            "Standard Deviation": 0.0003313916,
+            "Standard Error": 6.05036e-05,
+            "Margin of Error": 0.0001237298,
+            "Lower CI": 0.022590019,
+            "Upper CI": 0.0228374785
+        },
+        {
+            "Board Index": 37,
+            "Space": "Park Place",
+            "Mean Probability": 0.0218950386,
+            "Standard Deviation": 0.00033869,
+            "Standard Error": 6.1836e-05,
+            "Margin of Error": 0.0001264547,
+            "Lower CI": 0.0217685839,
+            "Upper CI": 0.0220214933
+        },
+        {
+            "Board Index": 38,
+            "Space": "Luxury Tax",
+            "Mean Probability": 0.0217484531,
+            "Standard Deviation": 0.0003207438,
+            "Standard Error": 5.85595e-05,
+            "Margin of Error": 0.0001197542,
+            "Lower CI": 0.0216286989,
+            "Upper CI": 0.0218682073
+        },
+        {
+            "Board Index": 3,
+            "Space": "Baltic Avenue",
+            "Mean Probability": 0.0215871284,
+            "Standard Deviation": 0.000478386,
+            "Standard Error": 8.73409e-05,
+            "Margin of Error": 0.0001786122,
+            "Lower CI": 0.0214085162,
+            "Upper CI": 0.0217657406
+        },
+        {
+            "Board Index": 1,
+            "Space": "Mediterranean Avenue",
+            "Mean Probability": 0.0213584747,
+            "Standard Deviation": 0.0003711959,
+            "Standard Error": 6.77708e-05,
+            "Margin of Error": 0.0001385913,
+            "Lower CI": 0.0212198834,
+            "Upper CI": 0.021497066
+        },
+        {
+            "Board Index": 2,
+            "Space": "Community Chest",
+            "Mean Probability": 0.0187874383,
+            "Standard Deviation": 0.0004304782,
+            "Standard Error": 7.85942e-05,
+            "Margin of Error": 0.0001607252,
+            "Lower CI": 0.0186267131,
+            "Upper CI": 0.0189481634
+        },
+        {
+            "Board Index": 22,
+            "Space": "Chance",
+            "Mean Probability": 0.0110704427,
+            "Standard Deviation": 0.0003685227,
+            "Standard Error": 6.72827e-05,
+            "Margin of Error": 0.0001375932,
+            "Lower CI": 0.0109328495,
+            "Upper CI": 0.0112080358
+        },
+        {
+            "Board Index": 7,
+            "Space": "Chance",
+            "Mean Probability": 0.0086737677,
+            "Standard Deviation": 0.0002596186,
+            "Standard Error": 4.73997e-05,
+            "Margin of Error": 9.69323e-05,
+            "Lower CI": 0.0085768354,
+            "Upper CI": 0.0087707
+        },
+        {
+            "Board Index": 36,
+            "Space": "Chance",
+            "Mean Probability": 0.0085702578,
+            "Standard Deviation": 0.0002878015,
+            "Standard Error": 5.25451e-05,
+            "Margin of Error": 0.0001074548,
+            "Lower CI": 0.008462803,
+            "Upper CI": 0.0086777126
+        },
+        {
+            "Board Index": 30,
+            "Space": "Go To Jail",
+            "Mean Probability": 0.0,
+            "Standard Deviation": 0.0,
+            "Standard Error": 0.0,
+            "Margin of Error": 0.0,
+            "Lower CI": 0.0,
+            "Upper CI": 0.0
+        }
+    ],
+    "strategy_stability": [
+        {
+            "Color Group": "Orange",
+            "Average Rank": 1.0,
+            "Best Rank": 1,
+            "Worst Rank": 1,
+            "Rank Standard Deviation": 0.0,
+            "First Place Finishes": 30,
+            "Win Percentage": 100.0,
+            "Average Investment Efficiency": 0.0413145553
+        },
+        {
+            "Color Group": "Light Blue",
+            "Average Rank": 2.0,
+            "Best Rank": 2,
+            "Worst Rank": 2,
+            "Rank Standard Deviation": 0.0,
+            "First Place Finishes": 0,
+            "Win Percentage": 0.0,
+            "Average Investment Efficiency": 0.0364811372
+        },
+        {
+            "Color Group": "Red",
+            "Average Rank": 3.5666666667,
+            "Best Rank": 3,
+            "Worst Rank": 5,
+            "Rank Standard Deviation": 0.7279320418,
+            "First Place Finishes": 0,
+            "Win Percentage": 0.0,
+            "Average Investment Efficiency": 0.0315617804
+        },
+        {
+            "Color Group": "Dark Blue",
+            "Average Rank": 4.2333333333,
+            "Best Rank": 3,
+            "Worst Rank": 5,
+            "Rank Standard Deviation": 0.7279320418,
+            "First Place Finishes": 0,
+            "Win Percentage": 0.0,
+            "Average Investment Efficiency": 0.0312779314
+        },
+        {
+            "Color Group": "Pink",
+            "Average Rank": 4.2333333333,
+            "Best Rank": 3,
+            "Worst Rank": 6,
+            "Rank Standard Deviation": 0.897634183,
+            "First Place Finishes": 0,
+            "Win Percentage": 0.0,
+            "Average Investment Efficiency": 0.0313385116
+        },
+        {
+            "Color Group": "Yellow",
+            "Average Rank": 5.9666666667,
+            "Best Rank": 5,
+            "Worst Rank": 6,
+            "Rank Standard Deviation": 0.1825741858,
+            "First Place Finishes": 0,
+            "Win Percentage": 0.0,
+            "Average Investment Efficiency": 0.0303740062
+        },
+        {
+            "Color Group": "Green",
+            "Average Rank": 7.0,
+            "Best Rank": 7,
+            "Worst Rank": 7,
+            "Rank Standard Deviation": 0.0,
+            "First Place Finishes": 0,
+            "Win Percentage": 0.0,
+            "Average Investment Efficiency": 0.0267699863
+        },
+        {
+            "Color Group": "Brown",
+            "Average Rank": 8.0,
+            "Best Rank": 8,
+            "Worst Rank": 8,
+            "Rank Standard Deviation": 0.0,
+            "First Place Finishes": 0,
+            "Win Percentage": 0.0,
+            "Average Investment Efficiency": 0.0242803652
+        }
+    ]
+}

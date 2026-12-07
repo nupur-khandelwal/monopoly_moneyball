@@ -1,0 +1,450 @@
+{
+    "Brown": [
+        {
+            "Houses": 0,
+            "Total Investment": 120,
+            "Expected Rent": 0.2582965506,
+            "Investment Efficiency": 0.0021524713,
+            "Additional Investment": null,
+            "Additional Expected Rent": null,
+            "Marginal Efficiency": null
+        },
+        {
+            "Houses": 1,
+            "Total Investment": 220,
+            "Expected Rent": 0.6457413765,
+            "Investment Efficiency": 0.0029351881,
+            "Additional Investment": 100.0,
+            "Additional Expected Rent": 0.3874448259,
+            "Marginal Efficiency": 0.0038744483
+        },
+        {
+            "Houses": 2,
+            "Total Investment": 320,
+            "Expected Rent": 1.9372241295,
+            "Investment Efficiency": 0.0060538254,
+            "Additional Investment": 100.0,
+            "Additional Expected Rent": 1.291482753,
+            "Marginal Efficiency": 0.0129148275
+        },
+        {
+            "Houses": 3,
+            "Total Investment": 420,
+            "Expected Rent": 5.8116723884,
+            "Investment Efficiency": 0.0138373152,
+            "Additional Investment": 100.0,
+            "Additional Expected Rent": 3.874448259,
+            "Marginal Efficiency": 0.0387444826
+        },
+        {
+            "Houses": 4,
+            "Total Investment": 520,
+            "Expected Rent": 10.3318620239,
+            "Investment Efficiency": 0.0198689654,
+            "Additional Investment": 100.0,
+            "Additional Expected Rent": 4.5201896354,
+            "Marginal Efficiency": 0.0452018964
+        },
+        {
+            "Houses": 5,
+            "Total Investment": 620,
+            "Expected Rent": 15.0722939713,
+            "Investment Efficiency": 0.0243101516,
+            "Additional Investment": 100.0,
+            "Additional Expected Rent": 4.7404319474,
+            "Marginal Efficiency": 0.0474043195
+        }
+    ],
+    "Dark Blue": [
+        {
+            "Houses": 0,
+            "Total Investment": 750,
+            "Expected Rent": 4.1571758124,
+            "Investment Efficiency": 0.0055429011,
+            "Additional Investment": null,
+            "Additional Expected Rent": null,
+            "Marginal Efficiency": null
+        },
+        {
+            "Houses": 1,
+            "Total Investment": 1150,
+            "Expected Rent": 9.0705774436,
+            "Investment Efficiency": 0.0078874586,
+            "Additional Investment": 400.0,
+            "Additional Expected Rent": 4.9134016312,
+            "Marginal Efficiency": 0.0122835041
+        },
+        {
+            "Houses": 2,
+            "Total Investment": 1550,
+            "Expected Rent": 26.6715710316,
+            "Investment Efficiency": 0.0172074652,
+            "Additional Investment": 400.0,
+            "Additional Expected Rent": 17.600993588,
+            "Marginal Efficiency": 0.044002484
+        },
+        {
+            "Houses": 3,
+            "Total Investment": 1950,
+            "Expected Rent": 60.7932356093,
+            "Investment Efficiency": 0.0311760183,
+            "Additional Investment": 400.0,
+            "Additional Expected Rent": 34.1216645778,
+            "Marginal Efficiency": 0.0853041614
+        },
+        {
+            "Houses": 4,
+            "Total Investment": 2350,
+            "Expected Rent": 73.0486985269,
+            "Investment Efficiency": 0.0310845526,
+            "Additional Investment": 400.0,
+            "Additional Expected Rent": 12.2554629176,
+            "Marginal Efficiency": 0.0306386573
+        },
+        {
+            "Houses": 5,
+            "Total Investment": 2750,
+            "Expected Rent": 85.3041614444,
+            "Investment Efficiency": 0.0310196951,
+            "Additional Investment": 400.0,
+            "Additional Expected Rent": 12.2554629176,
+            "Marginal Efficiency": 0.0306386573
+        }
+    ],
+    "Green": [
+        {
+            "Houses": 0,
+            "Total Investment": 920,
+            "Expected Rent": 4.147675876,
+            "Investment Efficiency": 0.0045083433,
+            "Additional Investment": null,
+            "Additional Expected Rent": null,
+            "Marginal Efficiency": null
+        },
+        {
+            "Houses": 1,
+            "Total Investment": 1520,
+            "Expected Rent": 10.6199480501,
+            "Investment Efficiency": 0.0069868079,
+            "Additional Investment": 600.0,
+            "Additional Expected Rent": 6.4722721741,
+            "Marginal Efficiency": 0.0107871203
+        },
+        {
+            "Houses": 2,
+            "Total Investment": 2120,
+            "Expected Rent": 31.8598441502,
+            "Investment Efficiency": 0.0150282284,
+            "Additional Investment": 600.0,
+            "Additional Expected Rent": 21.2398961001,
+            "Marginal Efficiency": 0.0353998268
+        },
+        {
+            "Houses": 3,
+            "Total Investment": 2720,
+            "Expected Rent": 72.5582620384,
+            "Investment Efficiency": 0.0266758316,
+            "Additional Investment": 600.0,
+            "Additional Expected Rent": 40.6984178882,
+            "Marginal Efficiency": 0.0678306965
+        },
+        {
+            "Houses": 4,
+            "Total Investment": 3320,
+            "Expected Rent": 88.1250794689,
+            "Investment Efficiency": 0.0265436986,
+            "Additional Investment": 600.0,
+            "Additional Expected Rent": 15.5668174305,
+            "Marginal Efficiency": 0.0259446957
+        },
+        {
+            "Houses": 5,
+            "Total Investment": 3920,
+            "Expected Rent": 102.3729406209,
+            "Investment Efficiency": 0.0261155461,
+            "Additional Investment": 600.0,
+            "Additional Expected Rent": 14.247861152,
+            "Marginal Efficiency": 0.0237464353
+        }
+    ],
+    "Light Blue": [
+        {
+            "Houses": 0,
+            "Total Investment": 320,
+            "Expected Rent": 0.9122118686,
+            "Investment Efficiency": 0.0028506621,
+            "Additional Investment": null,
+            "Additional Expected Rent": null,
+            "Marginal Efficiency": null
+        },
+        {
+            "Houses": 1,
+            "Total Investment": 470,
+            "Expected Rent": 2.2805296714,
+            "Investment Efficiency": 0.0048521908,
+            "Additional Investment": 150.0,
+            "Additional Expected Rent": 1.3683178028,
+            "Marginal Efficiency": 0.0091221187
+        },
+        {
+            "Houses": 2,
+            "Total Investment": 620,
+            "Expected Rent": 6.3865729388,
+            "Investment Efficiency": 0.0103009241,
+            "Additional Investment": 150.0,
+            "Additional Expected Rent": 4.1060432674,
+            "Marginal Efficiency": 0.0273736218
+        },
+        {
+            "Houses": 3,
+            "Total Investment": 770,
+            "Expected Rent": 19.1597188164,
+            "Investment Efficiency": 0.0248827517,
+            "Additional Investment": 150.0,
+            "Additional Expected Rent": 12.7731458776,
+            "Marginal Efficiency": 0.0851543059
+        },
+        {
+            "Houses": 4,
+            "Total Investment": 920,
+            "Expected Rent": 28.5111619712,
+            "Investment Efficiency": 0.0309903934,
+            "Additional Investment": 150.0,
+            "Additional Expected Rent": 9.3514431548,
+            "Marginal Efficiency": 0.0623429544
+        },
+        {
+            "Houses": 5,
+            "Total Investment": 1070,
+            "Expected Rent": 38.7762701397,
+            "Investment Efficiency": 0.0362395048,
+            "Additional Investment": 150.0,
+            "Additional Expected Rent": 10.2651081685,
+            "Marginal Efficiency": 0.0684340545
+        }
+    ],
+    "Orange": [
+        {
+            "Houses": 0,
+            "Total Investment": 560,
+            "Expected Rent": 2.616533159,
+            "Investment Efficiency": 0.0046723806,
+            "Additional Investment": null,
+            "Additional Expected Rent": null,
+            "Marginal Efficiency": null
+        },
+        {
+            "Houses": 1,
+            "Total Investment": 860,
+            "Expected Rent": 6.5413328974,
+            "Investment Efficiency": 0.007606201,
+            "Additional Investment": 300.0,
+            "Additional Expected Rent": 3.9247997384,
+            "Marginal Efficiency": 0.0130826658
+        },
+        {
+            "Houses": 2,
+            "Total Investment": 1160,
+            "Expected Rent": 18.4289684486,
+            "Investment Efficiency": 0.0158870418,
+            "Additional Investment": 300.0,
+            "Additional Expected Rent": 11.8876355512,
+            "Marginal Efficiency": 0.0396254518
+        },
+        {
+            "Houses": 3,
+            "Total Investment": 1460,
+            "Expected Rent": 50.527673333,
+            "Investment Efficiency": 0.0346079954,
+            "Additional Investment": 300.0,
+            "Additional Expected Rent": 32.0987048844,
+            "Marginal Efficiency": 0.1069956829
+        },
+        {
+            "Houses": 4,
+            "Total Investment": 1760,
+            "Expected Rent": 68.348682179,
+            "Investment Efficiency": 0.0388344785,
+            "Additional Investment": 300.0,
+            "Additional Expected Rent": 17.821008846,
+            "Marginal Efficiency": 0.0594033628
+        },
+        {
+            "Houses": 5,
+            "Total Investment": 2060,
+            "Expected Rent": 86.169691025,
+            "Investment Efficiency": 0.0418299471,
+            "Additional Investment": 300.0,
+            "Additional Expected Rent": 17.821008846,
+            "Marginal Efficiency": 0.0594033628
+        }
+    ],
+    "Pink": [
+        {
+            "Houses": 0,
+            "Total Investment": 440,
+            "Expected Rent": 1.6076871378,
+            "Investment Efficiency": 0.0036538344,
+            "Additional Investment": null,
+            "Additional Expected Rent": null,
+            "Marginal Efficiency": null
+        },
+        {
+            "Houses": 1,
+            "Total Investment": 740,
+            "Expected Rent": 4.0192178446,
+            "Investment Efficiency": 0.0054313755,
+            "Additional Investment": 300.0,
+            "Additional Expected Rent": 2.4115307068,
+            "Marginal Efficiency": 0.0080384357
+        },
+        {
+            "Houses": 2,
+            "Total Investment": 1040,
+            "Expected Rent": 12.0576535339,
+            "Investment Efficiency": 0.0115938976,
+            "Additional Investment": 300.0,
+            "Additional Expected Rent": 8.0384356892,
+            "Marginal Efficiency": 0.0267947856
+        },
+        {
+            "Houses": 3,
+            "Total Investment": 1340,
+            "Expected Rent": 35.1688373022,
+            "Investment Efficiency": 0.026245401,
+            "Additional Investment": 300.0,
+            "Additional Expected Rent": 23.1111837684,
+            "Marginal Efficiency": 0.0770372792
+        },
+        {
+            "Houses": 4,
+            "Total Investment": 1640,
+            "Expected Rent": 48.9850689336,
+            "Investment Efficiency": 0.0298689445,
+            "Additional Investment": 300.0,
+            "Additional Expected Rent": 13.8162316313,
+            "Marginal Efficiency": 0.0460541054
+        },
+        {
+            "Houses": 5,
+            "Total Investment": 1940,
+            "Expected Rent": 60.2882676693,
+            "Investment Efficiency": 0.0310764266,
+            "Additional Investment": 300.0,
+            "Additional Expected Rent": 11.3031987358,
+            "Marginal Efficiency": 0.0376773291
+        }
+    ],
+    "Red": [
+        {
+            "Houses": 0,
+            "Total Investment": 680,
+            "Expected Rent": 3.2479610557,
+            "Investment Efficiency": 0.0047764133,
+            "Additional Investment": null,
+            "Additional Expected Rent": null,
+            "Marginal Efficiency": null
+        },
+        {
+            "Houses": 1,
+            "Total Investment": 1130,
+            "Expected Rent": 8.1199026393,
+            "Investment Efficiency": 0.0071857545,
+            "Additional Investment": 450.0,
+            "Additional Expected Rent": 4.8719415836,
+            "Marginal Efficiency": 0.0108265369
+        },
+        {
+            "Houses": 2,
+            "Total Investment": 1580,
+            "Expected Rent": 23.2598586816,
+            "Investment Efficiency": 0.0147214295,
+            "Additional Investment": 450.0,
+            "Additional Expected Rent": 15.1399560424,
+            "Marginal Efficiency": 0.0336443468
+        },
+        {
+            "Houses": 3,
+            "Total Investment": 2030,
+            "Expected Rent": 62.2740813398,
+            "Investment Efficiency": 0.0306768874,
+            "Additional Investment": 450.0,
+            "Additional Expected Rent": 39.0142226582,
+            "Marginal Efficiency": 0.0866982726
+        },
+        {
+            "Houses": 4,
+            "Total Investment": 2480,
+            "Expected Rent": 77.4462790402,
+            "Investment Efficiency": 0.0312283383,
+            "Additional Investment": 450.0,
+            "Additional Expected Rent": 15.1721977004,
+            "Marginal Efficiency": 0.0337159949
+        },
+        {
+            "Houses": 5,
+            "Total Investment": 2930,
+            "Expected Rent": 92.6184767406,
+            "Investment Efficiency": 0.0316104016,
+            "Additional Investment": 450.0,
+            "Additional Expected Rent": 15.1721977004,
+            "Marginal Efficiency": 0.0337159949
+        }
+    ],
+    "Yellow": [
+        {
+            "Houses": 0,
+            "Total Investment": 800,
+            "Expected Rent": 3.626360053,
+            "Investment Efficiency": 0.0045329501,
+            "Additional Investment": null,
+            "Additional Expected Rent": null,
+            "Marginal Efficiency": null
+        },
+        {
+            "Houses": 1,
+            "Total Investment": 1250,
+            "Expected Rent": 9.0659001326,
+            "Investment Efficiency": 0.0072527201,
+            "Additional Investment": 450.0,
+            "Additional Expected Rent": 5.4395400796,
+            "Marginal Efficiency": 0.0120878668
+        },
+        {
+            "Houses": 2,
+            "Total Investment": 1700,
+            "Expected Rent": 27.1977003978,
+            "Investment Efficiency": 0.0159986473,
+            "Additional Investment": 450.0,
+            "Additional Expected Rent": 18.1318002652,
+            "Marginal Efficiency": 0.0402928895
+        },
+        {
+            "Houses": 3,
+            "Total Investment": 2150,
+            "Expected Rent": 65.3488456578,
+            "Investment Efficiency": 0.0303948119,
+            "Additional Investment": 450.0,
+            "Additional Expected Rent": 38.15114526,
+            "Marginal Efficiency": 0.0847803228
+        },
+        {
+            "Houses": 4,
+            "Total Investment": 2600,
+            "Expected Rent": 79.3623871542,
+            "Investment Efficiency": 0.0305239951,
+            "Additional Investment": 450.0,
+            "Additional Expected Rent": 14.0135414964,
+            "Marginal Efficiency": 0.0311412033
+        },
+        {
+            "Houses": 5,
+            "Total Investment": 3050,
+            "Expected Rent": 93.3759286506,
+            "Investment Efficiency": 0.0306150586,
+            "Additional Investment": 450.0,
+            "Additional Expected Rent": 14.0135414964,
+            "Marginal Efficiency": 0.0311412033
+        }
+    ]
+}

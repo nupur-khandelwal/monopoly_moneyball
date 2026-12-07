@@ -1,0 +1,410 @@
+{
+    "Brown": [
+        {
+            "cost": 0,
+            "rent": 0,
+            "houses": null,
+            "houses_required": 0,
+            "hotels_required": 0
+        },
+        {
+            "cost": 620,
+            "rent": 15.072293971264054,
+            "houses": 5,
+            "houses_required": 0,
+            "hotels_required": 2
+        },
+        {
+            "cost": 520,
+            "rent": 10.33186202386791,
+            "houses": 4,
+            "houses_required": 8,
+            "hotels_required": 0
+        },
+        {
+            "cost": 420,
+            "rent": 5.811672388425698,
+            "houses": 3,
+            "houses_required": 6,
+            "hotels_required": 0
+        },
+        {
+            "cost": 320,
+            "rent": 1.937224129475233,
+            "houses": 2,
+            "houses_required": 4,
+            "hotels_required": 0
+        },
+        {
+            "cost": 220,
+            "rent": 0.6457413764917443,
+            "houses": 1,
+            "houses_required": 2,
+            "hotels_required": 0
+        },
+        {
+            "cost": 120,
+            "rent": 0.25829655059669776,
+            "houses": 0,
+            "houses_required": 0,
+            "hotels_required": 0
+        }
+    ],
+    "Dark Blue": [
+        {
+            "cost": 0,
+            "rent": 0,
+            "houses": null,
+            "houses_required": 0,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1950,
+            "rent": 60.793235609321925,
+            "houses": 3,
+            "houses_required": 6,
+            "hotels_required": 0
+        },
+        {
+            "cost": 2350,
+            "rent": 73.04869852687409,
+            "houses": 4,
+            "houses_required": 8,
+            "hotels_required": 0
+        },
+        {
+            "cost": 2750,
+            "rent": 85.30416144442628,
+            "houses": 5,
+            "houses_required": 0,
+            "hotels_required": 2
+        },
+        {
+            "cost": 1550,
+            "rent": 26.671571031551416,
+            "houses": 2,
+            "houses_required": 4,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1150,
+            "rent": 9.070577443554393,
+            "houses": 1,
+            "houses_required": 2,
+            "hotels_required": 0
+        },
+        {
+            "cost": 750,
+            "rent": 4.157175812398961,
+            "houses": 0,
+            "houses_required": 0,
+            "hotels_required": 0
+        }
+    ],
+    "Green": [
+        {
+            "cost": 0,
+            "rent": 0,
+            "houses": null,
+            "houses_required": 0,
+            "hotels_required": 0
+        },
+        {
+            "cost": 2720,
+            "rent": 72.55826203839936,
+            "houses": 3,
+            "houses_required": 9,
+            "hotels_required": 0
+        },
+        {
+            "cost": 3320,
+            "rent": 88.12507946887546,
+            "houses": 4,
+            "houses_required": 12,
+            "hotels_required": 0
+        },
+        {
+            "cost": 3920,
+            "rent": 102.37294062085627,
+            "houses": 5,
+            "houses_required": 0,
+            "hotels_required": 3
+        },
+        {
+            "cost": 2120,
+            "rent": 31.85984415018255,
+            "houses": 2,
+            "houses_required": 6,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1520,
+            "rent": 10.61994805006085,
+            "houses": 1,
+            "houses_required": 3,
+            "hotels_required": 0
+        },
+        {
+            "cost": 920,
+            "rent": 4.147675875974062,
+            "houses": 0,
+            "houses_required": 0,
+            "hotels_required": 0
+        }
+    ],
+    "Light Blue": [
+        {
+            "cost": 0,
+            "rent": 0,
+            "houses": null,
+            "houses_required": 0,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1070,
+            "rent": 38.776270139683575,
+            "houses": 5,
+            "houses_required": 0,
+            "hotels_required": 3
+        },
+        {
+            "cost": 920,
+            "rent": 28.5111619711914,
+            "houses": 4,
+            "houses_required": 12,
+            "hotels_required": 0
+        },
+        {
+            "cost": 770,
+            "rent": 19.159718816413275,
+            "houses": 3,
+            "houses_required": 9,
+            "hotels_required": 0
+        },
+        {
+            "cost": 620,
+            "rent": 6.3865729388044254,
+            "houses": 2,
+            "houses_required": 6,
+            "hotels_required": 0
+        },
+        {
+            "cost": 470,
+            "rent": 2.2805296714075527,
+            "houses": 1,
+            "houses_required": 3,
+            "hotels_required": 0
+        },
+        {
+            "cost": 320,
+            "rent": 0.9122118685630212,
+            "houses": 0,
+            "houses_required": 0,
+            "hotels_required": 0
+        }
+    ],
+    "Orange": [
+        {
+            "cost": 0,
+            "rent": 0,
+            "houses": null,
+            "houses_required": 0,
+            "hotels_required": 0
+        },
+        {
+            "cost": 2060,
+            "rent": 86.16969102501226,
+            "houses": 5,
+            "houses_required": 0,
+            "hotels_required": 3
+        },
+        {
+            "cost": 1760,
+            "rent": 68.34868217899115,
+            "houses": 4,
+            "houses_required": 12,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1460,
+            "rent": 50.52767333297005,
+            "houses": 3,
+            "houses_required": 9,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1160,
+            "rent": 18.428968448585906,
+            "houses": 2,
+            "houses_required": 6,
+            "hotels_required": 0
+        },
+        {
+            "cost": 860,
+            "rent": 6.541332897389788,
+            "houses": 1,
+            "houses_required": 3,
+            "hotels_required": 0
+        },
+        {
+            "cost": 560,
+            "rent": 2.616533158955915,
+            "houses": 0,
+            "houses_required": 0,
+            "hotels_required": 0
+        }
+    ],
+    "Pink": [
+        {
+            "cost": 0,
+            "rent": 0,
+            "houses": null,
+            "houses_required": 0,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1940,
+            "rent": 60.28826766933682,
+            "houses": 5,
+            "houses_required": 0,
+            "hotels_required": 3
+        },
+        {
+            "cost": 1640,
+            "rent": 48.9850689335731,
+            "houses": 4,
+            "houses_required": 12,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1340,
+            "rent": 35.16883730223603,
+            "houses": 3,
+            "houses_required": 9,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1040,
+            "rent": 12.057653533867365,
+            "houses": 2,
+            "houses_required": 6,
+            "hotels_required": 0
+        },
+        {
+            "cost": 740,
+            "rent": 4.019217844622455,
+            "houses": 1,
+            "houses_required": 3,
+            "hotels_required": 0
+        },
+        {
+            "cost": 440,
+            "rent": 1.6076871378489819,
+            "houses": 0,
+            "houses_required": 0,
+            "hotels_required": 0
+        }
+    ],
+    "Red": [
+        {
+            "cost": 0,
+            "rent": 0,
+            "houses": null,
+            "houses_required": 0,
+            "hotels_required": 0
+        },
+        {
+            "cost": 2930,
+            "rent": 92.61847674059543,
+            "houses": 5,
+            "houses_required": 0,
+            "hotels_required": 3
+        },
+        {
+            "cost": 2480,
+            "rent": 77.44627904019762,
+            "houses": 4,
+            "houses_required": 12,
+            "hotels_required": 0
+        },
+        {
+            "cost": 2030,
+            "rent": 62.27408133979983,
+            "houses": 3,
+            "houses_required": 9,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1580,
+            "rent": 23.25985868163406,
+            "houses": 2,
+            "houses_required": 6,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1130,
+            "rent": 8.11990263927488,
+            "houses": 1,
+            "houses_required": 3,
+            "hotels_required": 0
+        },
+        {
+            "cost": 680,
+            "rent": 3.2479610557099523,
+            "houses": 0,
+            "houses_required": 0,
+            "hotels_required": 0
+        }
+    ],
+    "Yellow": [
+        {
+            "cost": 0,
+            "rent": 0,
+            "houses": null,
+            "houses_required": 0,
+            "hotels_required": 0
+        },
+        {
+            "cost": 3050,
+            "rent": 93.37592865057309,
+            "houses": 5,
+            "houses_required": 0,
+            "hotels_required": 3
+        },
+        {
+            "cost": 2600,
+            "rent": 79.36238715419687,
+            "houses": 4,
+            "houses_required": 12,
+            "hotels_required": 0
+        },
+        {
+            "cost": 2150,
+            "rent": 65.34884565782065,
+            "houses": 3,
+            "houses_required": 9,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1700,
+            "rent": 27.197700397798485,
+            "houses": 2,
+            "houses_required": 6,
+            "hotels_required": 0
+        },
+        {
+            "cost": 1250,
+            "rent": 9.065900132599495,
+            "houses": 1,
+            "houses_required": 3,
+            "hotels_required": 0
+        },
+        {
+            "cost": 800,
+            "rent": 3.626360053039798,
+            "houses": 0,
+            "houses_required": 0,
+            "hotels_required": 0
+        }
+    ]
+}

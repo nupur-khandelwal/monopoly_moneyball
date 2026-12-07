@@ -1,0 +1,200 @@
+[
+    {
+        "Property": "Boardwalk",
+        "Price": 400,
+        "Rent": 50,
+        "Color Group": "Dark Blue",
+        "Landing Probability": 0.0264472417,
+        "Expected Rent": 1.3223620874,
+        "Rent Efficiency": 0.0033059052
+    },
+    {
+        "Property": "Illinois Avenue",
+        "Price": 240,
+        "Rent": 20,
+        "Color Group": "Red",
+        "Landing Probability": 0.0317058108,
+        "Expected Rent": 0.6341162153,
+        "Rent Efficiency": 0.0026421509
+    },
+    {
+        "Property": "New York Avenue",
+        "Price": 200,
+        "Rent": 16,
+        "Color Group": "Orange",
+        "Landing Probability": 0.0303979801,
+        "Expected Rent": 0.4863676821,
+        "Rent Efficiency": 0.0024318384
+    },
+    {
+        "Property": "Pacific Avenue",
+        "Price": 300,
+        "Rent": 26,
+        "Color Group": "Green",
+        "Landing Probability": 0.0270648284,
+        "Expected Rent": 0.7036855394,
+        "Rent Efficiency": 0.0023456185
+    },
+    {
+        "Property": "Tennessee Avenue",
+        "Price": 180,
+        "Rent": 14,
+        "Color Group": "Orange",
+        "Landing Probability": 0.029753147,
+        "Expected Rent": 0.4165440575,
+        "Rent Efficiency": 0.0023141337
+    },
+    {
+        "Property": "Atlantic Avenue",
+        "Price": 260,
+        "Rent": 22,
+        "Color Group": "Yellow",
+        "Landing Probability": 0.0272555537,
+        "Expected Rent": 0.5996221823,
+        "Rent Efficiency": 0.0023062392
+    },
+    {
+        "Property": "Ventnor Avenue",
+        "Price": 260,
+        "Rent": 22,
+        "Color Group": "Yellow",
+        "Landing Probability": 0.0270829928,
+        "Expected Rent": 0.5958258406,
+        "Rent Efficiency": 0.0022916378
+    },
+    {
+        "Property": "Indiana Avenue",
+        "Price": 220,
+        "Rent": 18,
+        "Color Group": "Red",
+        "Landing Probability": 0.0277732367,
+        "Expected Rent": 0.4999182606,
+        "Rent Efficiency": 0.0022723557
+    },
+    {
+        "Property": "St. James Place",
+        "Price": 180,
+        "Rent": 14,
+        "Color Group": "Orange",
+        "Landing Probability": 0.0289539171,
+        "Expected Rent": 0.4053548399,
+        "Rent Efficiency": 0.0022519713
+    },
+    {
+        "Property": "Kentucky Avenue",
+        "Price": 220,
+        "Rent": 18,
+        "Color Group": "Red",
+        "Landing Probability": 0.0272192251,
+        "Expected Rent": 0.489946052,
+        "Rent Efficiency": 0.0022270275
+    },
+    {
+        "Property": "North Carolina Avenue",
+        "Price": 300,
+        "Rent": 26,
+        "Color Group": "Green",
+        "Landing Probability": 0.0256934227,
+        "Expected Rent": 0.6680289902,
+        "Rent Efficiency": 0.0022267633
+    },
+    {
+        "Property": "Marvin Gardens",
+        "Price": 280,
+        "Rent": 24,
+        "Color Group": "Yellow",
+        "Landing Probability": 0.0257388335,
+        "Expected Rent": 0.6177320037,
+        "Rent Efficiency": 0.0022061857
+    },
+    {
+        "Property": "Pennsylvania Avenue",
+        "Price": 320,
+        "Rent": 28,
+        "Color Group": "Green",
+        "Landing Probability": 0.025075836,
+        "Expected Rent": 0.7021234084,
+        "Rent Efficiency": 0.0021941357
+    },
+    {
+        "Property": "Park Place",
+        "Price": 350,
+        "Rent": 35,
+        "Color Group": "Dark Blue",
+        "Landing Probability": 0.021606452,
+        "Expected Rent": 0.7562258188,
+        "Rent Efficiency": 0.0021606452
+    },
+    {
+        "Property": "St. Charles Place",
+        "Price": 140,
+        "Rent": 10,
+        "Color Group": "Pink",
+        "Landing Probability": 0.0271738143,
+        "Expected Rent": 0.2717381432,
+        "Rent Efficiency": 0.0019409867
+    },
+    {
+        "Property": "Virginia Avenue",
+        "Price": 160,
+        "Rent": 12,
+        "Color Group": "Pink",
+        "Landing Probability": 0.0251030825,
+        "Expected Rent": 0.3012369898,
+        "Rent Efficiency": 0.0018827312
+    },
+    {
+        "Property": "States Avenue",
+        "Price": 140,
+        "Rent": 10,
+        "Color Group": "Pink",
+        "Landing Probability": 0.0230868436,
+        "Expected Rent": 0.2308684359,
+        "Rent Efficiency": 0.0016490603
+    },
+    {
+        "Property": "Connecticut Avenue",
+        "Price": 120,
+        "Rent": 8,
+        "Color Group": "Light Blue",
+        "Landing Probability": 0.0227508038,
+        "Expected Rent": 0.1820064302,
+        "Rent Efficiency": 0.0015167203
+    },
+    {
+        "Property": "Baltic Avenue",
+        "Price": 60,
+        "Rent": 4,
+        "Color Group": "Brown",
+        "Landing Probability": 0.0214248088,
+        "Expected Rent": 0.0856992353,
+        "Rent Efficiency": 0.0014283206
+    },
+    {
+        "Property": "Vermont Avenue",
+        "Price": 100,
+        "Rent": 6,
+        "Color Group": "Light Blue",
+        "Landing Probability": 0.0232049116,
+        "Expected Rent": 0.1392294698,
+        "Rent Efficiency": 0.0013922947
+    },
+    {
+        "Property": "Oriental Avenue",
+        "Price": 100,
+        "Rent": 6,
+        "Color Group": "Light Blue",
+        "Landing Probability": 0.0224783391,
+        "Expected Rent": 0.1348700343,
+        "Rent Efficiency": 0.0013487003
+    },
+    {
+        "Property": "Mediterranean Avenue",
+        "Price": 60,
+        "Rent": 2,
+        "Color Group": "Brown",
+        "Landing Probability": 0.02172452,
+        "Expected Rent": 0.04344904,
+        "Rent Efficiency": 0.0007241507
+    }
+]
