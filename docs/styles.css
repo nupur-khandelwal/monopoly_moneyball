@@ -68,3 +68,31 @@ input[type="submit"]:hover:not(:disabled),
     color: #20251F !important;
     cursor: pointer;
 }
+
+/* Methodology page */
+.methodology h1 {
+    font-size: 32px;
+}
+
+.methodology h2 {
+    font-size: 23px;
+    margin-top: 26px;
+    margin-bottom: 10px;
+}
+
+.methodology p,
+.methodology li {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.methodology .equation {
+    font-size: 17px;
+    padding: 4px 0;
+    margin: 12px 0;
+    text-align: center;
+}
+
+.methodology mjx-container[display="true"] {
+    margin: 0.8em 0 !important;
+}
